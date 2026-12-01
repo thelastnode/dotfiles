@@ -23,7 +23,11 @@ disable_tools = [
 
 
 [tools]
-"github:VorpalBlade/chezmoi_modify_manager" = { version = "latest", libc = "musl" }
+{{- if eq .chezmoi.os "linux" }}
+"github:VorpalBlade/chezmoi_modify_manager" = { version = "latest", matching = "musl" }
+{{- else }}
+"github:VorpalBlade/chezmoi_modify_manager" = "latest"
+{{- end }}
 "cargo:hyperfine" = "latest"
 "cargo:rust-script" = "latest"
 "cargo:tokei" = "latest"
