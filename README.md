@@ -22,6 +22,14 @@ exec zsh
 
 Until step 3 finishes, `.zshrc` skips mise, sheldon, and starship if they aren't installed, so you still get a plain shell.
 
+## Optional: workmoi
+
+```sh
+workmoi init git@github.example.com:your-username/dotfiles-work.git
+workmoi diff
+workmoi apply
+```
+
 ## Conventions
 
 - **Aliases** go in the `[plugins.aliases]` block in `dot_config/sheldon/plugins.toml`. Use mise's `[shell_alias]` only in a project's `mise.toml`, for aliases that belong to that directory.

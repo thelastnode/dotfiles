@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+exec chezmoi \
+  --source "$HOME/.local/share/workmoi" \
+  --config "$HOME/.config/workmoi/chezmoi.toml" \
+  --persistent-state "$HOME/.config/workmoi/state.boltdb" \
+  "$@"
