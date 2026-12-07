@@ -65,6 +65,7 @@ uv = "latest"
 [env]
 _.file = { path = "~/.env", redact = true }
 PI_OFFLINE = 1
+PLAYWRIGHT_MCP_BROWSER = "chromium"
 {{- with lookPath "zsh" }}
 CLAUDE_CODE_SHELL = {{ . | quote }}
 {{- end }}
