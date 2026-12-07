@@ -1,0 +1,16 @@
+# Every zsh reads this file, including non-interactive `zsh -c`, so keep it fast and silent.
+
+# `typeset -U path` makes `path` unique, dropping later duplicates.
+typeset -U path
+path=("$HOME/.local/bin" /opt/homebrew/bin $path)
+
+# Interactive shells get full `mise activate` from ~/.zshrc instead. Running this there too
+# would leave the shims ahead of the paths `mise activate` manages.
+if [[ ! -o interactive ]] && (( $+commands[mise] )); then
+  # Export mise's [env] (including ~/.env) so the shell itself sees it, not just mise tools.
+  # This is evaluated once, in the directory the shell starts in.
+  eval "$(mise env -s zsh)"
+  # mise shims let non-interactive shells find mise tools. They go in front of the install
+  # dirs `mise env` just added, so tools still pick their version by directory.
+  eval "$(mise activate zsh --shims)"
+fi
